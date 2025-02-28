@@ -3,43 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown, Grid2X2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-// Main category type
-interface MainCategory {
-  id: string;
-  name: string;
-}
-
-// Main categories data
-const mainCategories: MainCategory[] = [
-  { id: "home-domestic", name: "Home & Domestic Services" },
-  { id: "repair-maintenance", name: "Repair & Maintenance Services" },
-  { id: "digital-social", name: "Digital & Social Media Services" },
-  { id: "legal-financial", name: "Legal & Financial Services" },
-  { id: "beauty-grooming", name: "Beauty & Grooming Services" },
-  { id: "event-entertainment", name: "Event & Entertainment Services" },
-  { id: "agriculture-farming", name: "Agriculture & Farming Professions" },
-  { id: "eco-friendly", name: "Sustainable & Eco-Friendly Services" },
-  { id: "machinery-heavy", name: "Machinery & Heavy Industries" },
-  { id: "construction-renovation", name: "Construction & Renovation" },
-  { id: "technology-digital", name: "Technology & Digital Services" },
-  { id: "graphic-digital-arts", name: "Graphic Design, Video Editing & Digital Arts" },
-  { id: "shop-owners", name: "Shop Owners & Retailers" },
-  { id: "electronics-shops", name: "Electronics & Electrical Shops" },
-  { id: "medical-healthcare", name: "Medical & Healthcare" },
-  { id: "automobile", name: "Automobile" },
-  { id: "home-furniture", name: "Home & Furniture" },
-  { id: "jewelry-accessories", name: "Jewelry & Accessories" },
-  { id: "books-stationery", name: "Books, Stationery & Printing" },
-  { id: "pet-agriculture", name: "Pet & Agriculture" },
-  { id: "manufacturers-suppliers", name: "Manufacturers & Suppliers" },
-  { id: "metal-welding", name: "Metal & Welding Works" },
-  { id: "construction-material", name: "Construction Material & Suppliers" },
-  { id: "electrical-manufacturing", name: "Electrical & Electronics Manufacturing" },
-  { id: "chemical-pharmaceutical", name: "Chemical & Pharmaceutical Industry" },
-  { id: "entertainment-media", name: "Entertainment & Media" },
-  { id: "healthcare-wellness", name: "Healthcare & Wellness" }
-];
+import { mainCategories } from '@/data/categoryHierarchy';
 
 const CategoryDropdown: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,7 +25,7 @@ const CategoryDropdown: React.FC = () => {
   }, []);
 
   const handleCategoryClick = (categoryId: string) => {
-    navigate(`/professionals?category=${categoryId}`);
+    navigate(`/category/${categoryId}`);
     setIsOpen(false);
   };
 

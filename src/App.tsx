@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import Professionals from "./pages/Professionals";
 import ProfessionalDetail from "./pages/ProfessionalDetail";
 import Search from "./pages/Search";
+import CategoryPage from "./pages/CategoryPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,6 +24,7 @@ const App = () => (
           <Route path="/professionals" element={<Professionals />} />
           <Route path="/professional/:id" element={<ProfessionalDetail />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
