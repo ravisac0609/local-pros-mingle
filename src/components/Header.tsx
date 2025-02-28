@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, MapPin, User, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import CategoryDropdown from './CategoryDropdown';
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -24,9 +25,12 @@ const Header: React.FC = () => {
       scrolled ? "shadow-subtle" : ""
     )}>
       <div className="container-fluid flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="font-semibold text-lg tracking-tight">Meet</span>
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="font-semibold text-lg tracking-tight">Meet</span>
+          </Link>
+          <CategoryDropdown />
+        </div>
         
         <nav className="hidden md:flex items-center gap-6">
           <NavLink to="/" icon={<Home size={18} />} label="Home" active={location.pathname === '/'} />
