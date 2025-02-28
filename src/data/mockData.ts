@@ -21,55 +21,386 @@ export interface Professional {
   location: string;
 }
 
-// Mock Categories
+// Category Groups
+export const categoryGroups = [
+  {
+    id: "home-domestic",
+    name: "Home & Domestic Services",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1670/1670080.png",
+  },
+  {
+    id: "repair-maintenance",
+    name: "Repair & Maintenance",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1995/1995450.png",
+  },
+  {
+    id: "digital-social",
+    name: "Digital & Social Media",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/6347/6347620.png",
+  },
+  {
+    id: "retail",
+    name: "Retail & Shop Owners",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2442/2442339.png",
+  },
+  {
+    id: "manufacturing",
+    name: "Manufacturing & Industrial",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1830/1830839.png",
+  },
+  {
+    id: "entertainment",
+    name: "Entertainment & Media",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3163/3163478.png",
+  },
+  {
+    id: "healthcare",
+    name: "Healthcare & Wellness",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3977/3977607.png",
+  },
+  {
+    id: "legal-financial",
+    name: "Legal & Financial",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2942/2942499.png",
+  },
+  {
+    id: "beauty",
+    name: "Beauty & Grooming",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2977/2977175.png",
+  },
+  {
+    id: "events",
+    name: "Event & Entertainment",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3163/3163478.png",
+  },
+  {
+    id: "agriculture",
+    name: "Agriculture & Farming",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2530/2530888.png",
+  },
+  {
+    id: "construction",
+    name: "Construction & Renovation",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1669/1669341.png",
+  },
+  {
+    id: "technology",
+    name: "Technology & Digital Services",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3655/3655566.png",
+  },
+  {
+    id: "graphic-design",
+    name: "Graphic Design & Digital Arts",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1211/1211547.png",
+  }
+];
+
+// Mock Categories - Comprehensive list
 export const categories: Category[] = [
+  // Home & Domestic Services
+  {
+    id: "cook-chef",
+    name: "Cook/Chef",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1830/1830839.png",
+    count: 24
+  },
+  {
+    id: "maid-housekeeping",
+    name: "Maid/Housekeeping",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2800/2800372.png",
+    count: 36
+  },
+  {
+    id: "babysitter-nanny",
+    name: "Babysitter/Nanny",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3976/3976631.png",
+    count: 19
+  },
+  {
+    id: "carpenter",
+    name: "Carpenter",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1995/1995450.png",
+    count: 12
+  },
   {
     id: "plumbing",
-    name: "Plumbing",
+    name: "Plumber",
     iconUrl: "https://cdn-icons-png.flaticon.com/512/1138/1138038.png",
     count: 24
   },
   {
     id: "electrical",
-    name: "Electrical",
+    name: "Electrician",
     iconUrl: "https://cdn-icons-png.flaticon.com/512/1983/1983275.png",
     count: 18
   },
   {
-    id: "teaching",
-    name: "Tutoring",
-    iconUrl: "https://cdn-icons-png.flaticon.com/512/3976/3976631.png",
-    count: 36
+    id: "painting",
+    name: "Painter",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1656/1656299.png",
+    count: 14
   },
   {
-    id: "cooking",
-    name: "Cooking",
-    iconUrl: "https://cdn-icons-png.flaticon.com/512/1830/1830839.png",
-    count: 15
-  },
-  {
-    id: "carpentry",
-    name: "Carpentry",
-    iconUrl: "https://cdn-icons-png.flaticon.com/512/1995/1995450.png",
-    count: 12
-  },
-  {
-    id: "cleaning",
-    name: "Cleaning",
-    iconUrl: "https://cdn-icons-png.flaticon.com/512/2800/2800372.png",
-    count: 21
+    id: "pest-control",
+    name: "Pest Control",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2801/2801655.png",
+    count: 8
   },
   {
     id: "gardening",
-    name: "Gardening",
+    name: "Gardener/Mali",
     iconUrl: "https://cdn-icons-png.flaticon.com/512/2442/2442850.png",
     count: 9
   },
   {
-    id: "painting",
-    name: "Painting",
-    iconUrl: "https://cdn-icons-png.flaticon.com/512/1656/1656299.png",
+    id: "plant-nursery",
+    name: "Plant Seller/Nursery",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/628/628324.png",
+    count: 7
+  },
+  {
+    id: "home-cleaning",
+    name: "Home Cleaning",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2800/2800373.png",
+    count: 21
+  },
+  {
+    id: "security-guard",
+    name: "Security Guard",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3461/3461377.png",
+    count: 13
+  },
+  {
+    id: "driver",
+    name: "Driver/Chauffeur",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3097/3097910.png",
+    count: 16
+  },
+  
+  // Repair & Maintenance Services
+  {
+    id: "electrical-repair",
+    name: "Electrical Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2618/2618478.png",
     count: 14
+  },
+  {
+    id: "electronic-repair",
+    name: "Electronic Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3659/3659899.png",
+    count: 11
+  },
+  {
+    id: "ac-repair",
+    name: "AC Repair & Service",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2457/2457282.png",
+    count: 9
+  },
+  {
+    id: "washing-machine-repair",
+    name: "Washing Machine Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2975/2975444.png",
+    count: 8
+  },
+  {
+    id: "mobile-repair",
+    name: "Mobile Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3659/3659899.png",
+    count: 17
+  },
+  {
+    id: "computer-repair",
+    name: "Computer & Laptop Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3067/3067260.png",
+    count: 13
+  },
+  {
+    id: "bike-repair",
+    name: "Bike Repair",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2972/2972231.png",
+    count: 15
+  },
+  {
+    id: "car-mechanic",
+    name: "Car Mechanic",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2942/2942431.png",
+    count: 19
+  },
+  
+  // Digital & Social Media Careers
+  {
+    id: "social-influencer",
+    name: "Social Media Influencer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3026/3026313.png",
+    count: 28
+  },
+  {
+    id: "content-creator",
+    name: "Content Creator",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2972/2972528.png",
+    count: 32
+  },
+  {
+    id: "digital-marketer",
+    name: "Digital Marketer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2972/2972497.png",
+    count: 21
+  },
+  
+  // Retail & Shop Owners
+  {
+    id: "grocery-store",
+    name: "Grocery Store Owner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3724/3724720.png",
+    count: 16
+  },
+  {
+    id: "bakery-owner",
+    name: "Bakery Owner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
+    count: 9
+  },
+  {
+    id: "clothing-store",
+    name: "Clothing Store Owner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2972/2972445.png",
+    count: 14
+  },
+  {
+    id: "electronics-store",
+    name: "Electronics Shop Owner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/5613/5613562.png",
+    count: 12
+  },
+  {
+    id: "pharmacy-owner",
+    name: "Pharmacy Owner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2966/2966327.png",
+    count: 8
+  },
+  
+  // Healthcare & Wellness
+  {
+    id: "doctor",
+    name: "Doctor",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3974/3974770.png",
+    count: 22
+  },
+  {
+    id: "dentist",
+    name: "Dentist",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2966/2966482.png",
+    count: 11
+  },
+  {
+    id: "physiotherapist",
+    name: "Physiotherapist",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2966/2966581.png",
+    count: 7
+  },
+  {
+    id: "nutritionist",
+    name: "Nutritionist",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2965/2965592.png",
+    count: 9
+  },
+  {
+    id: "fitness-trainer",
+    name: "Personal Trainer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2964/2964514.png",
+    count: 12
+  },
+  
+  // Legal & Financial
+  {
+    id: "lawyer",
+    name: "Lawyer/Advocate",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2942/2942499.png",
+    count: 16
+  },
+  {
+    id: "accountant",
+    name: "Chartered Accountant",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2942/2942493.png",
+    count: 14
+  },
+  {
+    id: "real-estate",
+    name: "Real Estate Agent",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1346/1346332.png",
+    count: 18
+  },
+  
+  // Beauty & Grooming
+  {
+    id: "hairstylist",
+    name: "Hair Stylist/Barber",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2977/2977175.png",
+    count: 19
+  },
+  {
+    id: "beautician",
+    name: "Beautician",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2970/2970874.png",
+    count: 23
+  },
+  {
+    id: "makeup-artist",
+    name: "Makeup Artist",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2970/2970879.png",
+    count: 17
+  },
+  
+  // Event & Entertainment
+  {
+    id: "photographer",
+    name: "Photographer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3063/3063050.png",
+    count: 21
+  },
+  {
+    id: "videographer",
+    name: "Videographer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/9463/9463502.png",
+    count: 15
+  },
+  {
+    id: "event-planner",
+    name: "Event Planner",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2972/2972350.png",
+    count: 11
+  },
+  
+  // Technology & Education
+  {
+    id: "teaching",
+    name: "Tutor/Teacher",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3976/3976631.png",
+    count: 36
+  },
+  {
+    id: "software-developer",
+    name: "Software Developer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2721/2721304.png",
+    count: 25
+  },
+  {
+    id: "web-developer",
+    name: "Web Developer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/3655/3655566.png",
+    count: 28
+  },
+  {
+    id: "graphic-designer",
+    name: "Graphic Designer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1211/1211547.png",
+    count: 22
+  },
+  {
+    id: "interior-designer",
+    name: "Interior Designer",
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/1669/1669341.png",
+    count: 13
   }
 ];
 
@@ -121,7 +452,7 @@ export const professionals: Professional[] = [
     id: "4",
     name: "Sarah Wilson",
     profession: "Chef",
-    categoryId: "cooking",
+    categoryId: "cook-chef",
     rating: 4.9,
     reviews: 102,
     distance: 4.5,
@@ -135,7 +466,7 @@ export const professionals: Professional[] = [
     id: "5",
     name: "Robert Thompson",
     profession: "Carpenter",
-    categoryId: "carpentry",
+    categoryId: "carpenter",
     rating: 4.6,
     reviews: 73,
     distance: 5.2,
@@ -149,7 +480,7 @@ export const professionals: Professional[] = [
     id: "6",
     name: "Jennifer Lee",
     profession: "House Cleaner",
-    categoryId: "cleaning",
+    categoryId: "home-cleaning",
     rating: 4.8,
     reviews: 91,
     distance: 2.1,
@@ -186,10 +517,66 @@ export const professionals: Professional[] = [
     description: "Experienced painter offering interior and exterior painting services for residential and commercial properties. Provides color consultation, surface preparation, and high-quality paint application.",
     specialties: ["Interior Painting", "Exterior Painting", "Color Consultation", "Wall Repair"],
     location: "West Valley"
+  },
+  {
+    id: "9",
+    name: "James Wilson",
+    profession: "Mobile Repair Technician",
+    categoryId: "mobile-repair",
+    rating: 4.8,
+    reviews: 112,
+    distance: 1.8,
+    imageUrl: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80",
+    phone: "+1234567898",
+    description: "Experienced mobile repair technician specializing in screen replacements, battery replacements, and software issues for all major smartphone brands.",
+    specialties: ["Screen Repair", "Battery Replacement", "Software Issues", "Water Damage"],
+    location: "Tech District"
+  },
+  {
+    id: "10",
+    name: "Sophia Martinez",
+    profession: "Makeup Artist",
+    categoryId: "makeup-artist",
+    rating: 4.9,
+    reviews: 145,
+    distance: 3.2,
+    imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+    phone: "+1234567899",
+    description: "Professional makeup artist with 8 years of experience in bridal, editorial, and special occasion makeup. Uses high-quality products and tailors looks to individual client preferences.",
+    specialties: ["Bridal Makeup", "Special Occasion", "Editorial", "Natural Looks"],
+    location: "Fashion District"
+  },
+  {
+    id: "11",
+    name: "Daniel Taylor",
+    profession: "Software Developer",
+    categoryId: "software-developer",
+    rating: 4.7,
+    reviews: 64,
+    distance: 2.9,
+    imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+    phone: "+1234567810",
+    description: "Freelance software developer with expertise in web and mobile application development. Specializes in React, Node.js, and native mobile app development for iOS and Android.",
+    specialties: ["Web Development", "Mobile Apps", "React", "Node.js"],
+    location: "Innovation Hub"
+  },
+  {
+    id: "12",
+    name: "Olivia Anderson",
+    profession: "Interior Designer",
+    categoryId: "interior-designer",
+    rating: 4.8,
+    reviews: 93,
+    distance: 4.3,
+    imageUrl: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+    phone: "+1234567811",
+    description: "Creative interior designer with a focus on modern, functional spaces. Offers full-service design from concept to completion, including space planning, material selection, and project management.",
+    specialties: ["Residential Design", "Space Planning", "Color Consultation", "Furniture Selection"],
+    location: "Design District"
   }
 ];
 
-export const featuredCategories = categories.slice(0, 4);
+export const featuredCategories = categories.slice(0, 8);
 export const popularProfessionals = professionals.filter(pro => pro.rating >= 4.8);
 
 // Helper function to filter professionals by category
@@ -202,13 +589,62 @@ export const getProfessionalById = (id: string) => {
   return professionals.find(pro => pro.id === id);
 };
 
-// Helper function to search professionals
+// Enhanced search function with better relevance scoring
 export const searchProfessionals = (query: string) => {
-  const lowercaseQuery = query.toLowerCase();
-  return professionals.filter(
-    pro => 
-      pro.name.toLowerCase().includes(lowercaseQuery) || 
-      pro.profession.toLowerCase().includes(lowercaseQuery) ||
-      pro.description.toLowerCase().includes(lowercaseQuery)
-  );
+  if (!query) return [];
+  
+  const lowercaseQuery = query.toLowerCase().trim();
+  const queryWords = lowercaseQuery.split(/\s+/);
+  
+  return professionals
+    .map(pro => {
+      // Calculate relevance score based on matches
+      let score = 0;
+      
+      // Name match (highest priority)
+      if (pro.name.toLowerCase().includes(lowercaseQuery)) {
+        score += 10;
+      }
+      
+      // Profession exact match
+      if (pro.profession.toLowerCase() === lowercaseQuery) {
+        score += 8;
+      } else if (pro.profession.toLowerCase().includes(lowercaseQuery)) {
+        score += 6;
+      }
+      
+      // Description matches
+      if (pro.description.toLowerCase().includes(lowercaseQuery)) {
+        score += 4;
+      }
+      
+      // Specialty matches
+      const hasSpecialtyMatch = pro.specialties.some(specialty => 
+        specialty.toLowerCase().includes(lowercaseQuery)
+      );
+      if (hasSpecialtyMatch) {
+        score += 5;
+      }
+      
+      // Partial word matches across multiple fields
+      queryWords.forEach(word => {
+        if (word.length > 2) { // Only consider words with at least 3 characters
+          if (pro.name.toLowerCase().includes(word)) score += 2;
+          if (pro.profession.toLowerCase().includes(word)) score += 2;
+          if (pro.description.toLowerCase().includes(word)) score += 1;
+          if (pro.specialties.some(s => s.toLowerCase().includes(word))) score += 1;
+        }
+      });
+      
+      return { pro, score };
+    })
+    .filter(item => item.score > 0) // Only include results with some relevance
+    .sort((a, b) => b.score - a.score) // Sort by relevance score
+    .map(item => item.pro); // Return just the professional objects
+};
+
+// Get categories by group
+export const getCategoriesByGroup = (groupId: string) => {
+  // This would be implemented with real data that links categories to groups
+  return categories.slice(0, 8); // Placeholder returning just the first 8 categories
 };
