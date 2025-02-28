@@ -1,15 +1,15 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SearchBar from '@/components/SearchBar';
 import LocationFilter from '@/components/LocationFilter';
 import CategoryGrid from '@/components/CategoryGrid';
-import ProfessionalCard from '@/components/ProfessionalCard';
 import Header from '@/components/Header';
-import { featuredCategories, popularProfessionals } from '@/data/mockData';
+import { categories } from '@/data/mockData';
 
 const Index = () => {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [distance, setDistance] = useState(10);
   const [location, setLocation] = useState('');
@@ -26,19 +26,17 @@ const Index = () => {
   
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    // In a real app, we would use this to update results
-    console.log(`Searching for: ${query}`);
+    // Navigate to search page with the query and distance parameters
+    navigate(`/search?q=${encodeURIComponent(query)}&distance=${distance}`);
   };
   
   const handleDistanceChange = (value: number) => {
     setDistance(value);
-    // In a real app, we would use this to update results
     console.log(`Distance set to: ${value}km`);
   };
   
   const handleLocationChange = (value: string) => {
     setLocation(value);
-    // In a real app, we would use this to update results
     console.log(`Location set to: ${value}`);
   };
 
@@ -68,41 +66,20 @@ const Index = () => {
           </div>
         </section>
         
-        <section className="mb-12 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+        <section className="animate-slide-up" style={{ animationDelay: '0.1s' }}>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-medium">Popular Categories</h2>
+            <h2 className="text-2xl font-medium">Browse Categories</h2>
             <Link to="/professionals" className="flex items-center gap-1 text-sm hover:underline">
               View all
               <ArrowRight size={16} />
             </Link>
           </div>
           
-          <CategoryGrid categories={featuredCategories} />
-        </section>
-        
-        <section className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-medium">Top Rated Professionals</h2>
-            <Link to="/professionals" className="flex items-center gap-1 text-sm hover:underline">
-              View all
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-          
-          <div className="grid-layout">
-            {popularProfessionals.map((professional) => (
-              <ProfessionalCard
-                key={professional.id}
-                id={professional.id}
-                name={professional.name}
-                profession={professional.profession}
-                rating={professional.rating}
-                reviews={professional.reviews}
-                distance={professional.distance}
-                imageUrl={professional.imageUrl}
-                phone={professional.phone}
-              />
-            ))}
+          <div className="overflow-y-auto max-h-[70vh] pr-2 pb-4">
+            <CategoryGrid 
+              categories={categories} 
+              viewAllLink="/professionals" 
+            />
           </div>
         </section>
       </main>

@@ -12,14 +12,16 @@ const Search = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryParam = searchParams.get('q') || '';
   const categoryParam = searchParams.get('category') || '';
+  const distanceParam = parseInt(searchParams.get('distance') || '10');
   
   const [query, setQuery] = useState(queryParam);
   const [activeCategory, setActiveCategory] = useState(categoryParam);
+  const [maxDistance, setMaxDistance] = useState(distanceParam);
   const [isLoaded, setIsLoaded] = useState(false);
   const [searchResults, setSearchResults] = useState<ReturnType<typeof searchProfessionals>>([]);
   const [filtersVisible, setFiltersVisible] = useState(false);
   
-  // Handle search when the component mounts or when query/category changes
+  // Handle search when the component mounts or when query/category/distance changes
   useEffect(() => {
     const performSearch = () => {
       let results = queryParam ? searchProfessionals(queryParam) : [];
@@ -28,6 +30,9 @@ const Search = () => {
       if (categoryParam && categoryParam !== 'all') {
         results = results.filter(pro => pro.categoryId === categoryParam);
       }
+      
+      // Apply distance filter
+      results = results.filter(pro => pro.distance <= maxDistance);
       
       setSearchResults(results);
     };
@@ -40,7 +45,7 @@ const Search = () => {
     }, 100);
     
     return () => clearTimeout(timer);
-  }, [queryParam, categoryParam]);
+  }, [queryParam, categoryParam, maxDistance]);
   
   // Update URL when search is performed
   const handleSearch = (e?: React.FormEvent) => {
@@ -51,6 +56,7 @@ const Search = () => {
     const params = new URLSearchParams();
     if (query) params.set('q', query);
     if (activeCategory) params.set('category', activeCategory);
+    params.set('distance', maxDistance.toString());
     
     setSearchParams(params);
   };
@@ -59,12 +65,21 @@ const Search = () => {
   const handleClearSearch = () => {
     setQuery('');
     setActiveCategory('');
-    setSearchParams({});
+    setSearchParams(new URLSearchParams({ distance: maxDistance.toString() }));
   };
   
   // Category selection
   const handleCategoryChange = (categoryId: string) => {
     setActiveCategory(categoryId === activeCategory ? '' : categoryId);
+  };
+  
+  // Distance change
+  const handleDistanceChange = (distance: number) => {
+    setMaxDistance(distance);
+    
+    const params = new URLSearchParams(searchParams);
+    params.set('distance', distance.toString());
+    setSearchParams(params);
   };
   
   // Handle form submission
@@ -117,6 +132,27 @@ const Search = () => {
             {/* Filters section */}
             {filtersVisible && (
               <div className="mt-4 p-4 bg-background rounded-xl border border-border shadow-subtle animate-slide-down">
+                <div className="mb-4">
+                  <h3 className="text-sm font-medium mb-2">Maximum distance</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {[5, 10, 25, 50, 100].map((distance) => (
+                      <button
+                        key={distance}
+                        type="button"
+                        onClick={() => handleDistanceChange(distance)}
+                        className={cn(
+                          "px-3 py-1.5 rounded-full text-xs font-medium transition-colors",
+                          maxDistance === distance
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                        )}
+                      >
+                        {distance} km
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              
                 <h3 className="text-sm font-medium mb-3">Filter by category</h3>
                 <div className="flex flex-wrap gap-2">
                   {categories.slice(0, 10).map((category) => (
@@ -155,7 +191,7 @@ const Search = () => {
                     ? 'No results found'
                     : `Found ${searchResults.length} result${searchResults.length !== 1 ? 's' : ''}`}
                   {categoryParam && categoryParam !== 'all' && ` in ${categories.find(c => c.id === categoryParam)?.name || categoryParam}`}
-                  {' '} for "{queryParam}"
+                  {' '} for "{queryParam}" within {maxDistance} km
                 </p>
               </div>
             )}
@@ -179,7 +215,7 @@ const Search = () => {
             ) : queryParam ? (
               <div className="text-center py-12 bg-muted/20 rounded-xl">
                 <p className="text-lg mb-2">No professionals found matching your criteria</p>
-                <p className="text-sm text-muted-foreground">Try a different search term or browse by category</p>
+                <p className="text-sm text-muted-foreground">Try a different search term, distance range, or browse by category</p>
                 <button 
                   onClick={() => navigate('/professionals')}
                   className="mt-4 px-4 py-2 bg-primary rounded-full text-sm font-medium hover:bg-primary/80 transition-colors"
@@ -199,7 +235,10 @@ const Search = () => {
                       key={term}
                       onClick={() => {
                         setQuery(term);
-                        setSearchParams({ q: term });
+                        const params = new URLSearchParams();
+                        params.set('q', term);
+                        params.set('distance', maxDistance.toString());
+                        setSearchParams(params);
                       }}
                       className="px-3 py-1.5 rounded-full text-xs bg-muted/50 hover:bg-muted transition-colors"
                     >
