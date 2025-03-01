@@ -33,7 +33,19 @@ const UserProfile = () => {
     // Load last visited professionals
     if (currentUser.lastVisited?.length) {
       const visited = currentUser.lastVisited
-        .map(id => getProfessionalById(id))
+        .map(id => {
+          const professional = getProfessionalById(id);
+          if (!professional) return null;
+          // Convert Professional to ProfessionalProfile by adding required properties
+          return {
+            ...professional,
+            role: 'professional',
+            password: '',
+            showPhoneNumber: true,
+            showRequirements: true,
+            profilePic: professional.profilePic || professional.imageUrl
+          } as ProfessionalProfile;
+        })
         .filter(Boolean) as ProfessionalProfile[];
       setLastVisitedPros(visited);
     }
@@ -41,7 +53,19 @@ const UserProfile = () => {
     // Load last contacted professionals
     if (currentUser.lastContacted?.length) {
       const contacted = currentUser.lastContacted
-        .map(id => getProfessionalById(id))
+        .map(id => {
+          const professional = getProfessionalById(id);
+          if (!professional) return null;
+          // Convert Professional to ProfessionalProfile
+          return {
+            ...professional,
+            role: 'professional',
+            password: '',
+            showPhoneNumber: true,
+            showRequirements: true,
+            profilePic: professional.profilePic || professional.imageUrl
+          } as ProfessionalProfile;
+        })
         .filter(Boolean) as ProfessionalProfile[];
       setLastContactedPros(contacted);
     }
@@ -49,7 +73,19 @@ const UserProfile = () => {
     // Load rated professionals
     if (currentUser.rated?.length) {
       const rated = currentUser.rated
-        .map(id => getProfessionalById(id))
+        .map(id => {
+          const professional = getProfessionalById(id);
+          if (!professional) return null;
+          // Convert Professional to ProfessionalProfile
+          return {
+            ...professional,
+            role: 'professional',
+            password: '',
+            showPhoneNumber: true,
+            showRequirements: true,
+            profilePic: professional.profilePic || professional.imageUrl
+          } as ProfessionalProfile;
+        })
         .filter(Boolean) as ProfessionalProfile[];
       setRatedPros(rated);
     }

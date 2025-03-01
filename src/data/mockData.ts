@@ -1,4 +1,3 @@
-
 export interface Category {
   id: string;
   name: string;
@@ -19,6 +18,13 @@ export interface Professional {
   description: string;
   specialties: string[];
   location: string;
+  profilePic?: string;
+  gallery?: string[];
+  address?: string;
+  password?: string;
+  role?: string;
+  showPhoneNumber?: boolean;
+  showRequirements?: boolean;
 }
 
 // Category Groups
@@ -418,7 +424,14 @@ export const professionals: Professional[] = [
     phone: "+1234567890",
     description: "Professional plumber with over 15 years of experience. Specializes in residential and commercial plumbing services including repairs, installations, and maintenance.",
     specialties: ["Pipe Repairs", "Fixture Installation", "Drain Cleaning", "Water Heaters"],
-    location: "Downtown"
+    location: "Downtown",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "123 Main St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "2",
@@ -432,7 +445,14 @@ export const professionals: Professional[] = [
     phone: "+1234567891",
     description: "Certified electrician with expertise in residential wiring, lighting installations, and electrical troubleshooting. Licensed and insured with a focus on safety and quality workmanship.",
     specialties: ["Wiring", "Lighting", "Panel Upgrades", "Safety Inspections"],
-    location: "Westside"
+    location: "Westside",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "456 Elm St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "3",
@@ -446,7 +466,14 @@ export const professionals: Professional[] = [
     phone: "+1234567892",
     description: "Experienced mathematics tutor with a Master's degree in Mathematics. Offers personalized tutoring for students from elementary to college level. Specializes in algebra, calculus, and statistics.",
     specialties: ["Algebra", "Calculus", "Statistics", "SAT Prep"],
-    location: "University District"
+    location: "University District",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "789 Oak St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "4",
@@ -460,7 +487,14 @@ export const professionals: Professional[] = [
     phone: "+1234567893",
     description: "Professional chef with experience in fine dining restaurants. Offers private cooking lessons, meal preparation services, and catering for small events. Specializes in Italian and Mediterranean cuisine.",
     specialties: ["Italian Cuisine", "Mediterranean Dishes", "Pastry", "Catering"],
-    location: "Northside"
+    location: "Northside",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "101 Pine St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "5",
@@ -474,7 +508,14 @@ export const professionals: Professional[] = [
     phone: "+1234567894",
     description: "Skilled carpenter specializing in custom furniture, cabinets, and woodworking. Creates high-quality, handcrafted pieces tailored to client specifications with attention to detail and craftsmanship.",
     specialties: ["Custom Furniture", "Cabinets", "Woodworking", "Repairs"],
-    location: "Eastside"
+    location: "Eastside",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "123 Maple St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "6",
@@ -488,7 +529,14 @@ export const professionals: Professional[] = [
     phone: "+1234567895",
     description: "Detail-oriented house cleaner offering regular and deep cleaning services for homes and apartments. Uses eco-friendly cleaning products and provides thorough, efficient service.",
     specialties: ["Regular Cleaning", "Deep Cleaning", "Move-in/Move-out", "Eco-Friendly"],
-    location: "Central District"
+    location: "Central District",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "456 Oak St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "7",
@@ -502,7 +550,14 @@ export const professionals: Professional[] = [
     phone: "+1234567896",
     description: "Professional gardener with expertise in landscape design, plant care, and garden maintenance. Creates beautiful outdoor spaces and provides ongoing maintenance services for residential and commercial properties.",
     specialties: ["Landscape Design", "Plant Care", "Garden Maintenance", "Irrigation"],
-    location: "Southside"
+    location: "Southside",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "789 Pine St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "8",
@@ -516,7 +571,14 @@ export const professionals: Professional[] = [
     phone: "+1234567897",
     description: "Experienced painter offering interior and exterior painting services for residential and commercial properties. Provides color consultation, surface preparation, and high-quality paint application.",
     specialties: ["Interior Painting", "Exterior Painting", "Color Consultation", "Wall Repair"],
-    location: "West Valley"
+    location: "West Valley",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "101 Maple St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "9",
@@ -530,7 +592,14 @@ export const professionals: Professional[] = [
     phone: "+1234567898",
     description: "Experienced mobile repair technician specializing in screen replacements, battery replacements, and software issues for all major smartphone brands.",
     specialties: ["Screen Repair", "Battery Replacement", "Software Issues", "Water Damage"],
-    location: "Tech District"
+    location: "Tech District",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "123 Oak St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "10",
@@ -544,7 +613,14 @@ export const professionals: Professional[] = [
     phone: "+1234567899",
     description: "Professional makeup artist with 8 years of experience in bridal, editorial, and special occasion makeup. Uses high-quality products and tailors looks to individual client preferences.",
     specialties: ["Bridal Makeup", "Special Occasion", "Editorial", "Natural Looks"],
-    location: "Fashion District"
+    location: "Fashion District",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "456 Elm St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "11",
@@ -558,7 +634,14 @@ export const professionals: Professional[] = [
     phone: "+1234567810",
     description: "Freelance software developer with expertise in web and mobile application development. Specializes in React, Node.js, and native mobile app development for iOS and Android.",
     specialties: ["Web Development", "Mobile Apps", "React", "Node.js"],
-    location: "Innovation Hub"
+    location: "Innovation Hub",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "789 Pine St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   },
   {
     id: "12",
@@ -572,7 +655,14 @@ export const professionals: Professional[] = [
     phone: "+1234567811",
     description: "Creative interior designer with a focus on modern, functional spaces. Offers full-service design from concept to completion, including space planning, material selection, and project management.",
     specialties: ["Residential Design", "Space Planning", "Color Consultation", "Furniture Selection"],
-    location: "Design District"
+    location: "Design District",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "101 Maple St, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
   }
 ];
 

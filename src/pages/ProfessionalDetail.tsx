@@ -7,6 +7,7 @@ import { getProfessionalById } from '@/data/mockData';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import Communication from '@/components/Communication';
+import { ProfessionalProfile } from '@/types/auth';
 
 const ProfessionalDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -48,6 +49,9 @@ const ProfessionalDetail = () => {
     return null;
   }
 
+  // Use profilePic or fallback to imageUrl for the profile image
+  const profileImage = professional.profilePic || professional.imageUrl;
+
   return (
     <div className="page-container pb-20 md:pb-0">
       <Header />
@@ -65,9 +69,9 @@ const ProfessionalDetail = () => {
           <div className="md:col-span-1 animate-slide-up">
             <div className="sticky top-28">
               <div className="rounded-2xl overflow-hidden mb-4 border border-border">
-                {professional.profilePic ? (
+                {profileImage ? (
                   <img
-                    src={professional.profilePic}
+                    src={profileImage}
                     alt={professional.name}
                     className={cn(
                       "w-full aspect-square object-cover lazy-image",
@@ -103,7 +107,13 @@ const ProfessionalDetail = () => {
                 </div>
                 
                 {currentUser && currentUser.role === 'user' ? (
-                  <Communication professional={professional} />
+                  <Communication professional={{
+                    ...professional,
+                    role: 'professional',
+                    password: '',
+                    showPhoneNumber: true,
+                    showRequirements: true
+                  } as ProfessionalProfile} />
                 ) : (
                   <div>
                     {!currentUser && (
