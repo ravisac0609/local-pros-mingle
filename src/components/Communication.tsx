@@ -95,7 +95,7 @@ const Communication: React.FC<CommunicationProps> = ({ professional }) => {
       <div className="flex gap-2">
         <button
           onClick={handleCall}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-yellow-400 text-black hover:bg-yellow-500 transition-colors"
           disabled={isProfessionalBlockedUser}
         >
           <Phone className="w-5 h-5" />
@@ -104,7 +104,7 @@ const Communication: React.FC<CommunicationProps> = ({ professional }) => {
         
         <button
           onClick={handleMessage}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-white border border-primary text-primary hover:bg-primary/10 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-yellow-200 border border-yellow-400 text-black hover:bg-yellow-300 transition-colors"
           disabled={isProfessionalBlockedUser}
         >
           <MessageSquare className="w-5 h-5" />
@@ -140,7 +140,7 @@ const Communication: React.FC<CommunicationProps> = ({ professional }) => {
           />
           <button
             onClick={handleSendMessage}
-            className="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors"
+            className="px-4 py-2 rounded-full bg-yellow-400 text-black hover:bg-yellow-500 transition-colors"
           >
             Send
           </button>

@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, MapPin, Phone, MessageSquare, Eye, EyeOff } from 'lucide-react';
+import { Star, MapPin, Phone, MessageSquare, Eye, EyeOff, Share2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
@@ -57,6 +57,23 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
     toast.success(`Starting conversation with ${name}`);
   };
 
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: `${name} - ${profession}`,
+        text: `Check out ${name}, a professional ${profession} on LocalPros!`,
+        url: `${window.location.origin}/professional/${id}`
+      })
+      .then(() => toast.success('Shared successfully'))
+      .catch((error) => toast.error('Error sharing: ' + error));
+    } else {
+      // Fallback for browsers that don't support navigator.share
+      navigator.clipboard.writeText(`${window.location.origin}/professional/${id}`)
+        .then(() => toast.success('Profile link copied to clipboard'))
+        .catch(() => toast.error('Failed to copy link'));
+    }
+  };
+
   return (
     <div className={cn(
       "overflow-hidden rounded-2xl bg-white border border-border shadow-subtle transition-all duration-300",
@@ -99,7 +116,7 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
             className={cn(
               "flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-medium text-sm transition-colors",
               showPhoneNumber 
-                ? "bg-primary text-white hover:bg-primary/90" 
+                ? "bg-yellow-400 text-black hover:bg-yellow-500" 
                 : "bg-gray-200 text-gray-600 hover:bg-gray-300"
             )}
           >
@@ -110,10 +127,18 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
           
           <button
             onClick={handleMessage}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-primary/20 text-primary font-medium text-sm hover:bg-primary/30 transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-yellow-200 text-black font-medium text-sm hover:bg-yellow-300 transition-colors"
           >
             <MessageSquare size={14} />
             <span>Message</span>
+          </button>
+
+          <button
+            onClick={handleShare}
+            className="flex items-center justify-center p-2 rounded-full bg-yellow-100 text-black hover:bg-yellow-200 transition-colors"
+            aria-label="Share profile"
+          >
+            <Share2 size={18} />
           </button>
         </div>
       </div>

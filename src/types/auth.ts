@@ -1,6 +1,14 @@
 
 export type UserRole = 'user' | 'professional';
 
+export interface EarningRecord {
+  userId: string;
+  userName: string;
+  amount: number;
+  date: string;
+  jobDescription: string;
+}
+
 export interface UserProfile {
   id: string;
   phone: string;
@@ -31,4 +39,13 @@ export interface ProfessionalProfile extends UserProfile {
   missedCalls?: string[]; // User IDs
   contactedUsers?: string[]; // User IDs
   specialties?: string[];
+  homeVisit?: boolean;
+  visitCharge?: number;
+  fullTimeJob?: boolean;
+  expectedSalary?: number;
+  experience?: number;
+  interactionCount?: number;
+  totalEarnings?: number;
+  clientList?: { userId: string; userName: string; date: string }[];
+  earningsHistory?: EarningRecord[];
 }

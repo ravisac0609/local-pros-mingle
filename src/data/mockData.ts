@@ -1,4 +1,3 @@
-
 export interface Category {
   id: string;
   name: string;
@@ -26,15 +25,25 @@ export interface Professional {
   role?: string;
   showPhoneNumber?: boolean;
   showRequirements?: boolean;
-  // New fields for enhanced profile
   homeVisit?: boolean;
   visitCharge?: number;
   fullTimeJob?: boolean;
   expectedSalary?: number;
   experience?: number;
+  earningsHistory?: EarningRecord[];
+  totalEarnings?: number;
+  interactionCount?: number;
+  clientList?: { userId: string; userName: string; date: string }[];
 }
 
-// Category Groups
+export interface EarningRecord {
+  userId: string;
+  userName: string;
+  amount: number;
+  date: string;
+  jobDescription: string;
+}
+
 export const categoryGroups = [
   {
     id: "home-domestic",
@@ -108,9 +117,7 @@ export const categoryGroups = [
   }
 ];
 
-// Mock Categories - Comprehensive list
 export const categories: Category[] = [
-  // Home & Domestic Services
   {
     id: "cook-chef",
     name: "Cook/Chef",
@@ -190,7 +197,6 @@ export const categories: Category[] = [
     count: 16
   },
   
-  // Repair & Maintenance Services
   {
     id: "electrical-repair",
     name: "Electrical Repair",
@@ -240,7 +246,6 @@ export const categories: Category[] = [
     count: 19
   },
   
-  // Digital & Social Media Careers
   {
     id: "social-influencer",
     name: "Social Media Influencer",
@@ -260,7 +265,6 @@ export const categories: Category[] = [
     count: 21
   },
   
-  // Retail & Shop Owners
   {
     id: "grocery-store",
     name: "Grocery Store Owner",
@@ -292,7 +296,6 @@ export const categories: Category[] = [
     count: 8
   },
   
-  // Healthcare & Wellness
   {
     id: "doctor",
     name: "Doctor",
@@ -324,7 +327,6 @@ export const categories: Category[] = [
     count: 12
   },
   
-  // Legal & Financial
   {
     id: "lawyer",
     name: "Lawyer/Advocate",
@@ -344,7 +346,6 @@ export const categories: Category[] = [
     count: 18
   },
   
-  // Beauty & Grooming
   {
     id: "hairstylist",
     name: "Hair Stylist/Barber",
@@ -364,7 +365,6 @@ export const categories: Category[] = [
     count: 17
   },
   
-  // Event & Entertainment
   {
     id: "photographer",
     name: "Photographer",
@@ -384,7 +384,6 @@ export const categories: Category[] = [
     count: 11
   },
   
-  // Technology & Education
   {
     id: "teaching",
     name: "Tutor/Teacher",
@@ -417,7 +416,6 @@ export const categories: Category[] = [
   }
 ];
 
-// Mock Professionals
 export const professionals: Professional[] = [
   {
     id: "1",
@@ -443,7 +441,19 @@ export const professionals: Professional[] = [
     visitCharge: 500,
     fullTimeJob: true,
     expectedSalary: 45000,
-    experience: 15
+    experience: 15,
+    interactionCount: 156,
+    totalEarnings: 28500,
+    clientList: [
+      { userId: "user1", userName: "Alice Johnson", date: "2023-06-15" },
+      { userId: "user2", userName: "Bob Miller", date: "2023-07-22" },
+      { userId: "user3", userName: "Carol Wilson", date: "2023-08-10" }
+    ],
+    earningsHistory: [
+      { userId: "user1", userName: "Alice Johnson", amount: 12000, date: "2023-06-15", jobDescription: "Bathroom renovation" },
+      { userId: "user2", userName: "Bob Miller", amount: 8500, date: "2023-07-22", jobDescription: "Kitchen sink installation" },
+      { userId: "user3", userName: "Carol Wilson", amount: 8000, date: "2023-08-10", jobDescription: "Pipe leak repair" }
+    ]
   },
   {
     id: "2",
@@ -659,3 +669,21 @@ export const professionals: Professional[] = [
     showRequirements: false
   }
 ];
+
+export const getProfessionalById = (id: string): Professional | undefined => {
+  return professionals.find(professional => professional.id === id);
+};
+
+export const searchProfessionals = (query: string): Professional[] => {
+  query = query.toLowerCase();
+  return professionals.filter(professional => 
+    professional.name.toLowerCase().includes(query) || 
+    professional.profession.toLowerCase().includes(query) ||
+    professional.location?.toLowerCase().includes(query) ||
+    professional.specialties?.some(specialty => specialty.toLowerCase().includes(query))
+  );
+};
+
+export const getProfessionalsByCategory = (categoryId: string): Professional[] => {
+  return professionals.filter(professional => professional.categoryId === categoryId);
+};
