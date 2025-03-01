@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import { toast } from 'sonner';
 import { 
   User, Phone, MapPin, MessageSquare, Edit, LogOut, 
-  UserCog, Star, History, Eye, EyeOff, Briefcase
+  UserCog, Star, History, Eye, EyeOff, Briefcase, Key, Info, HelpCircle
 } from 'lucide-react';
 import { getProfessionalById } from '@/data/mockData';
 import { ProfessionalProfile } from '@/types/auth';
@@ -17,6 +17,7 @@ const UserProfile = () => {
   const [lastVisitedPros, setLastVisitedPros] = useState<ProfessionalProfile[]>([]);
   const [lastContactedPros, setLastContactedPros] = useState<ProfessionalProfile[]>([]);
   const [ratedPros, setRatedPros] = useState<ProfessionalProfile[]>([]);
+  const [showForgotOptions, setShowForgotOptions] = useState(false);
 
   useEffect(() => {
     // Redirect if not logged in or not a user
@@ -103,6 +104,17 @@ const UserProfile = () => {
     navigate('/professional-profile');
   };
 
+  const handleForgotUserId = () => {
+    toast.info('Please contact support to recover your user ID');
+  };
+
+  const handleForgotPassword = () => {
+    navigate('/forgot-password');
+    toast('Reset password feature will be implemented soon', {
+      description: 'For now, please contact support for assistance'
+    });
+  };
+
   if (!currentUser) {
     return null;
   }
@@ -160,21 +172,53 @@ const UserProfile = () => {
                 
                 <button
                   onClick={handleSwitchToProfessional}
-                  className="flex items-center gap-1 px-4 py-2 rounded-md bg-primary/10 text-primary text-sm hover:bg-primary/20 transition-colors"
+                  className="flex items-center gap-1 px-4 py-2 rounded-md bg-[#8B5CF6] text-white text-sm hover:bg-[#7c4ef1] transition-colors"
                 >
                   <Briefcase className="w-4 h-4" />
                   <span>Switch to Professional</span>
                 </button>
                 
                 <button
+                  onClick={() => setShowForgotOptions(!showForgotOptions)}
+                  className="flex items-center gap-1 px-4 py-2 rounded-md bg-[#0EA5E9] text-white text-sm hover:bg-[#0c93d2] transition-colors"
+                >
+                  <HelpCircle className="w-4 h-4" />
+                  <span>Help Options</span>
+                </button>
+                
+                <button
                   onClick={handleLogout}
-                  className="flex items-center gap-1 px-4 py-2 rounded-md bg-red-100 text-red-600 text-sm hover:bg-red-200 transition-colors"
+                  className="flex items-center gap-1 px-4 py-2 rounded-md bg-red-500 text-white text-sm hover:bg-red-600 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Logout</span>
                 </button>
               </div>
             </div>
+            
+            {/* Help Options Dropdown */}
+            {showForgotOptions && (
+              <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <h3 className="font-medium mb-3">Help Options</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    onClick={handleForgotUserId}
+                    className="flex items-center gap-2 px-4 py-3 bg-white rounded-md shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors"
+                  >
+                    <Info className="w-5 h-5 text-[#F97316]" />
+                    <span>Forgot User ID</span>
+                  </button>
+                  
+                  <button
+                    onClick={handleForgotPassword}
+                    className="flex items-center gap-2 px-4 py-3 bg-white rounded-md shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors"
+                  >
+                    <Key className="w-5 h-5 text-[#F97316]" />
+                    <span>Forgot Password</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
           
           {/* Requirements Section */}
@@ -209,7 +253,7 @@ const UserProfile = () => {
                 <p>No requirements added yet</p>
                 <Link 
                   to="/edit-profile" 
-                  className="text-primary hover:underline mt-2 inline-block"
+                  className="text-[#8B5CF6] hover:underline mt-2 inline-block"
                 >
                   Add your requirements
                 </Link>
@@ -222,7 +266,7 @@ const UserProfile = () => {
             {/* Last Visited */}
             <div className="bg-white rounded-xl p-6 shadow-sm border">
               <div className="flex items-center gap-2 mb-4">
-                <History className="w-5 h-5 text-primary" />
+                <History className="w-5 h-5 text-[#8B5CF6]" />
                 <h2 className="text-lg font-medium">Last Visited</h2>
               </div>
               
@@ -246,7 +290,7 @@ const UserProfile = () => {
                       <div>
                         <Link 
                           to={`/professional/${pro.id}`}
-                          className="font-medium hover:text-primary"
+                          className="font-medium hover:text-[#8B5CF6]"
                         >
                           {pro.name}
                         </Link>
@@ -263,7 +307,7 @@ const UserProfile = () => {
             {/* Last Contacted */}
             <div className="bg-white rounded-xl p-6 shadow-sm border">
               <div className="flex items-center gap-2 mb-4">
-                <Phone className="w-5 h-5 text-primary" />
+                <Phone className="w-5 h-5 text-[#F97316]" />
                 <h2 className="text-lg font-medium">Last Contacted</h2>
               </div>
               
@@ -287,7 +331,7 @@ const UserProfile = () => {
                       <div>
                         <Link 
                           to={`/professional/${pro.id}`}
-                          className="font-medium hover:text-primary"
+                          className="font-medium hover:text-[#F97316]"
                         >
                           {pro.name}
                         </Link>
@@ -304,7 +348,7 @@ const UserProfile = () => {
             {/* Rated Professionals */}
             <div className="bg-white rounded-xl p-6 shadow-sm border">
               <div className="flex items-center gap-2 mb-4">
-                <Star className="w-5 h-5 text-primary" />
+                <Star className="w-5 h-5 text-[#0EA5E9]" />
                 <h2 className="text-lg font-medium">Rated Professionals</h2>
               </div>
               
@@ -328,7 +372,7 @@ const UserProfile = () => {
                       <div>
                         <Link 
                           to={`/professional/${pro.id}`}
-                          className="font-medium hover:text-primary"
+                          className="font-medium hover:text-[#0EA5E9]"
                         >
                           {pro.name}
                         </Link>
