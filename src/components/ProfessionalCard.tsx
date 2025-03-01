@@ -1,9 +1,10 @@
 
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, MapPin } from 'lucide-react';
+import { Star, MapPin, Phone, MessageSquare, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import CallButton from './CallButton';
+import { toast } from 'sonner';
+import { useAuth } from '@/context/AuthContext';
 
 interface ProfessionalCardProps {
   id: string;
@@ -14,6 +15,7 @@ interface ProfessionalCardProps {
   distance: number;
   imageUrl: string;
   phone: string;
+  showPhoneNumber?: boolean;
 }
 
 const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
@@ -24,9 +26,36 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
   reviews,
   distance,
   imageUrl,
-  phone
+  phone,
+  showPhoneNumber = true
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const { currentUser } = useAuth();
+
+  const handleCall = () => {
+    if (!currentUser) {
+      toast.error('Please login to call professionals');
+      return;
+    }
+    
+    if (!showPhoneNumber) {
+      toast.info('This professional prefers messages at this time');
+      return;
+    }
+    
+    window.location.href = `tel:${phone}`;
+  };
+  
+  const handleMessage = () => {
+    if (!currentUser) {
+      toast.error('Please login to message professionals');
+      return;
+    }
+    
+    // Navigate to professional detail with messaging tab open
+    window.location.href = `/professional/${id}?action=message`;
+    toast.success(`Starting conversation with ${name}`);
+  };
 
   return (
     <div className={cn(
@@ -64,7 +93,29 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
           </div>
         </Link>
         
-        <CallButton phone={phone} />
+        <div className="flex gap-2">
+          <button
+            onClick={handleCall}
+            className={cn(
+              "flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full font-medium text-sm transition-colors",
+              showPhoneNumber 
+                ? "bg-primary text-white hover:bg-primary/90" 
+                : "bg-gray-200 text-gray-600 hover:bg-gray-300"
+            )}
+          >
+            <Phone size={14} />
+            <span>Call</span>
+            {!showPhoneNumber && <EyeOff size={14} className="ml-1" />}
+          </button>
+          
+          <button
+            onClick={handleMessage}
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-primary/20 text-primary font-medium text-sm hover:bg-primary/30 transition-colors"
+          >
+            <MessageSquare size={14} />
+            <span>Message</span>
+          </button>
+        </div>
       </div>
     </div>
   );

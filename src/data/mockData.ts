@@ -25,6 +25,12 @@ export interface Professional {
   role?: string;
   showPhoneNumber?: boolean;
   showRequirements?: boolean;
+  // New fields for enhanced profile
+  homeVisit?: boolean;
+  visitCharge?: number;
+  fullTimeJob?: boolean;
+  expectedSalary?: number;
+  experience?: number;
 }
 
 // Category Groups
@@ -431,7 +437,12 @@ export const professionals: Professional[] = [
     password: "securepassword123",
     role: "Professional",
     showPhoneNumber: true,
-    showRequirements: false
+    showRequirements: false,
+    homeVisit: true,
+    visitCharge: 500,
+    fullTimeJob: true,
+    expectedSalary: 45000,
+    experience: 15
   },
   {
     id: "2",
@@ -451,8 +462,11 @@ export const professionals: Professional[] = [
     address: "456 Elm St, Anytown, USA",
     password: "securepassword123",
     role: "Professional",
-    showPhoneNumber: true,
-    showRequirements: false
+    showPhoneNumber: false,
+    showRequirements: true,
+    homeVisit: true,
+    visitCharge: 700,
+    experience: 8
   },
   {
     id: "3",
@@ -630,111 +644,4 @@ export const professionals: Professional[] = [
     rating: 4.7,
     reviews: 64,
     distance: 2.9,
-    imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
-    phone: "+1234567810",
-    description: "Freelance software developer with expertise in web and mobile application development. Specializes in React, Node.js, and native mobile app development for iOS and Android.",
-    specialties: ["Web Development", "Mobile Apps", "React", "Node.js"],
-    location: "Innovation Hub",
-    profilePic: "https://example.com/profilepic.jpg",
-    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
-    address: "789 Pine St, Anytown, USA",
-    password: "securepassword123",
-    role: "Professional",
-    showPhoneNumber: true,
-    showRequirements: false
-  },
-  {
-    id: "12",
-    name: "Olivia Anderson",
-    profession: "Interior Designer",
-    categoryId: "interior-designer",
-    rating: 4.8,
-    reviews: 93,
-    distance: 4.3,
-    imageUrl: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
-    phone: "+1234567811",
-    description: "Creative interior designer with a focus on modern, functional spaces. Offers full-service design from concept to completion, including space planning, material selection, and project management.",
-    specialties: ["Residential Design", "Space Planning", "Color Consultation", "Furniture Selection"],
-    location: "Design District",
-    profilePic: "https://example.com/profilepic.jpg",
-    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
-    address: "101 Maple St, Anytown, USA",
-    password: "securepassword123",
-    role: "Professional",
-    showPhoneNumber: true,
-    showRequirements: false
-  }
-];
-
-export const featuredCategories = categories.slice(0, 8);
-export const popularProfessionals = professionals.filter(pro => pro.rating >= 4.8);
-
-// Helper function to filter professionals by category
-export const getProfessionalsByCategory = (categoryId: string) => {
-  return professionals.filter(pro => pro.categoryId === categoryId);
-};
-
-// Helper function to get a professional by ID
-export const getProfessionalById = (id: string) => {
-  return professionals.find(pro => pro.id === id);
-};
-
-// Enhanced search function with better relevance scoring
-export const searchProfessionals = (query: string) => {
-  if (!query) return [];
-  
-  const lowercaseQuery = query.toLowerCase().trim();
-  const queryWords = lowercaseQuery.split(/\s+/);
-  
-  return professionals
-    .map(pro => {
-      // Calculate relevance score based on matches
-      let score = 0;
-      
-      // Name match (highest priority)
-      if (pro.name.toLowerCase().includes(lowercaseQuery)) {
-        score += 10;
-      }
-      
-      // Profession exact match
-      if (pro.profession.toLowerCase() === lowercaseQuery) {
-        score += 8;
-      } else if (pro.profession.toLowerCase().includes(lowercaseQuery)) {
-        score += 6;
-      }
-      
-      // Description matches
-      if (pro.description.toLowerCase().includes(lowercaseQuery)) {
-        score += 4;
-      }
-      
-      // Specialty matches
-      const hasSpecialtyMatch = pro.specialties.some(specialty => 
-        specialty.toLowerCase().includes(lowercaseQuery)
-      );
-      if (hasSpecialtyMatch) {
-        score += 5;
-      }
-      
-      // Partial word matches across multiple fields
-      queryWords.forEach(word => {
-        if (word.length > 2) { // Only consider words with at least 3 characters
-          if (pro.name.toLowerCase().includes(word)) score += 2;
-          if (pro.profession.toLowerCase().includes(word)) score += 2;
-          if (pro.description.toLowerCase().includes(word)) score += 1;
-          if (pro.specialties.some(s => s.toLowerCase().includes(word))) score += 1;
-        }
-      });
-      
-      return { pro, score };
-    })
-    .filter(item => item.score > 0) // Only include results with some relevance
-    .sort((a, b) => b.score - a.score) // Sort by relevance score
-    .map(item => item.pro); // Return just the professional objects
-};
-
-// Get categories by group
-export const getCategoriesByGroup = (groupId: string) => {
-  // This would be implemented with real data that links categories to groups
-  return categories.slice(0, 8); // Placeholder returning just the first 8 categories
-};
+    imageUrl: "https://images.unsplash.com/photo-1500648767791-
