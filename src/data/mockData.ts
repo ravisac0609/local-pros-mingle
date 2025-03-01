@@ -1,3 +1,4 @@
+
 export interface Category {
   id: string;
   name: string;
@@ -644,4 +645,17 @@ export const professionals: Professional[] = [
     rating: 4.7,
     reviews: 64,
     distance: 2.9,
-    imageUrl: "https://images.unsplash.com/photo-1500648767791-
+    imageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80",
+    phone: "+1234567900",
+    description: "Full-stack software developer with expertise in web and mobile application development. Proficient in multiple programming languages and frameworks with a focus on creating user-friendly, efficient applications.",
+    specialties: ["Web Development", "Mobile Apps", "Database Design", "API Integration"],
+    location: "Tech Hub",
+    profilePic: "https://example.com/profilepic.jpg",
+    gallery: ["https://example.com/gallery1.jpg", "https://example.com/gallery2.jpg"],
+    address: "789 Tech Blvd, Anytown, USA",
+    password: "securepassword123",
+    role: "Professional",
+    showPhoneNumber: true,
+    showRequirements: false
+  }
+];
