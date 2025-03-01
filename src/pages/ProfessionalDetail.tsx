@@ -4,7 +4,7 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { 
   Star, MapPin, Phone, Clock, ChevronLeft, User, 
   MessageSquare, Home, Briefcase, DollarSign, EyeOff,
-  Share2, Facebook, Twitter, Linkedin, Send, Upload 
+  Share2, Facebook, Twitter, Linkedin, Send, Upload, Mail
 } from 'lucide-react';
 import Header from '@/components/Header';
 import { getProfessionalById } from '@/data/mockData';

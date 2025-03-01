@@ -9,7 +9,7 @@ import {
   UserCog, Star, History, Store, Info, 
   Image, MessageSquare, Ban, UserCheck, Share2,
   Facebook, Twitter, Linkedin, Send, Upload,
-  DollarSign, Users, Award
+  DollarSign, Users, Award, Home, Briefcase
 } from 'lucide-react';
 import { ProfessionalProfile as ProfessionalProfileType, EarningRecord } from '@/types/auth';
 
