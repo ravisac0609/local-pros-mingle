@@ -1,112 +1,97 @@
 
 import React, { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, MapPin, User, Home } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import CategoryDropdown from './CategoryDropdown';
+import AuthLinks from './AuthLinks';
 
-const Header: React.FC = () => {
+const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   
-  // Add shadow on scroll
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      if (window.scrollY > 30) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
     };
     
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
+  
+  useEffect(() => {
+    // Close mobile menu when route changes
+    setMobileMenuOpen(false);
+  }, [location]);
 
   return (
-    <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300 bg-background/80 backdrop-blur-xl",
-      scrolled ? "shadow-subtle" : ""
-    )}>
-      <div className="container-fluid flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="font-semibold text-lg tracking-tight">Meet</span>
-          </Link>
+    <header 
+      className={`fixed w-full top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-white shadow-subtle py-3' : 'bg-white/50 backdrop-blur-lg py-4'
+      }`}
+    >
+      <div className="container-fluid mx-auto flex justify-between items-center">
+        {/* Left side: Category dropdown */}
+        <div className="flex-shrink-0">
           <CategoryDropdown />
         </div>
         
-        <nav className="hidden md:flex items-center gap-6">
-          <NavLink to="/" icon={<Home size={18} />} label="Home" active={location.pathname === '/'} />
-          <NavLink to="/professionals" icon={<User size={18} />} label="Professionals" active={location.pathname.startsWith('/professionals')} />
-          <NavLink to="/search" icon={<Search size={18} />} label="Search" active={location.pathname === '/search'} />
-          <NavLink to="/nearby" icon={<MapPin size={18} />} label="Nearby" active={location.pathname === '/nearby'} />
-        </nav>
+        {/* Center: Logo */}
+        <div className="flex-shrink-0">
+          <Link to="/" className="text-xl font-semibold">
+            FindProfessionals
+          </Link>
+        </div>
         
-        <div className="md:hidden">
-          <MobileNav location={location} />
+        {/* Right side: Navigation & Auth */}
+        <div className="flex items-center gap-4">
+          <nav className="hidden md:flex items-center space-x-6">
+            <Link to="/" className="text-sm hover:text-primary transition-colors">
+              Home
+            </Link>
+            <Link to="/professionals" className="text-sm hover:text-primary transition-colors">
+              Professionals
+            </Link>
+          </nav>
+          
+          <AuthLinks />
+          
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden p-1"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+      
+      {/* Mobile menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white border-t absolute w-full left-0 right-0 shadow-lg">
+          <nav className="container-fluid py-4 flex flex-col gap-4">
+            <Link to="/" className="px-3 py-2 hover:bg-gray-100 rounded-md">
+              Home
+            </Link>
+            <Link to="/professionals" className="px-3 py-2 hover:bg-gray-100 rounded-md">
+              Professionals
+            </Link>
+            <Link to="/login" className="px-3 py-2 hover:bg-gray-100 rounded-md">
+              Login
+            </Link>
+            <Link to="/register" className="px-3 py-2 hover:bg-gray-100 rounded-md">
+              Register
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
-  );
-};
-
-interface NavLinkProps {
-  to: string;
-  icon: React.ReactNode;
-  label: string;
-  active: boolean;
-}
-
-const NavLink: React.FC<NavLinkProps> = ({ to, icon, label, active }) => {
-  return (
-    <Link 
-      to={to} 
-      className={cn(
-        "flex items-center gap-2 px-3 py-2 rounded-full transition-all text-sm font-medium",
-        active 
-          ? "bg-primary text-primary-foreground" 
-          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-      )}
-    >
-      {icon}
-      <span>{label}</span>
-    </Link>
-  );
-};
-
-interface MobileNavProps {
-  location: ReturnType<typeof useLocation>;
-}
-
-const MobileNav: React.FC<MobileNavProps> = ({ location }) => {
-  return (
-    <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-background/90 backdrop-blur-lg border border-border rounded-full shadow-lg px-4 py-2 w-[90%] max-w-xs">
-      <div className="flex items-center justify-around">
-        <MobileNavLink to="/" icon={<Home size={20} />} active={location.pathname === '/'} />
-        <MobileNavLink to="/professionals" icon={<User size={20} />} active={location.pathname.startsWith('/professionals')} />
-        <MobileNavLink to="/search" icon={<Search size={20} />} active={location.pathname === '/search'} />
-        <MobileNavLink to="/nearby" icon={<MapPin size={20} />} active={location.pathname === '/nearby'} />
-      </div>
-    </div>
-  );
-};
-
-interface MobileNavLinkProps {
-  to: string;
-  icon: React.ReactNode;
-  active: boolean;
-}
-
-const MobileNavLink: React.FC<MobileNavLinkProps> = ({ to, icon, active }) => {
-  return (
-    <Link 
-      to={to} 
-      className={cn(
-        "p-3 rounded-full transition-all btn-scale",
-        active 
-          ? "bg-primary text-primary-foreground" 
-          : "text-muted-foreground"
-      )}
-    >
-      {icon}
-    </Link>
   );
 };
 
